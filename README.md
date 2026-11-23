@@ -22,7 +22,7 @@ conseguir las marcas (`FLAG{...}`) que esconden.
 ## Retos
 
 El sitio parece una comunidad normal: entrar, buscar, muro, perfiles,
-miembros, subir foto, archivos, panel y área VIP. En esas secciones hay
+miembros, subir foto, archivos, panel y área restringida. En esas secciones hay
 fallas escondidas que dan una marca distinta al explotarlas:
 
 1. Entrar (login)
@@ -31,7 +31,7 @@ fallas escondidas que dan una marca distinta al explotarlas:
 4. Mi perfil (bio)
 5. Perfiles de otros miembros
 6. Panel de administración
-7. Área VIP
+7. Área restringida
 8. Subir foto
 9. Archivos
 10. Tablón de anuncios (inicio)
@@ -51,6 +51,6 @@ en el navegador) y tiene un botón para reiniciar.
 
 - `index.html` — portada, marcador y tablón.
 - `login.html`, `buscador.html`, `muro.html`, `perfil.html`, `miembros.html`,
-  `subir.html`, `archivos.html`, `admin.html`, `vip.html` — secciones del sitio.
+  `subir.html`, `archivos.html`, `admin.html`, `restringida.html` — secciones del sitio.
 - `style.css`, `lab.js` — estilos y funciones compartidas.
 - `robots.txt`, `backup.txt` — archivos del sitio.

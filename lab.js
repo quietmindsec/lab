@@ -9,7 +9,7 @@ const _B64 = {
   bio: "RkxBR3tpbnllY2Npb25faHRtbH0=",
   perfil: "RkxBR3tpZG9yX3BlcmZpbF9hamVub30=",
   panel: "RkxBR3tjb29raWVfYWRtaW59",
-  vip: "RkxBR3tqd3Rfc2luX2Zpcm1hfQ==",
+  restringida: "RkxBR3tqd3Rfc2luX2Zpcm1hfQ==",
   foto: "RkxBR3tzdWJpZGFfaHRtbH0=",
   archivos: "RkxBR3t0cmF2ZXJzYWxfcGFzc3dkfQ==",
   tablon: "RkxBR3t4c3NfZG9tX2hhc2h9",

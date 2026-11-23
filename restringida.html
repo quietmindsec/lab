@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="Laboratorio de práctica de ciberseguridad: un sitio vulnerable a propósito para practicar hacking ético de forma legal y controlada.">
+<meta name="keywords" content="laboratorio, ctf, ciberseguridad, hacking ético, práctica, vampysec">
+<meta name="author" content="VampySec">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="LAB — Laboratorio de práctica">
+<meta property="og:description" content="Laboratorio con fines prácticos: un sitio que se puede explotar para aprender hacking ético.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0f">
+<title>Área restringida — LAB</title>
+<link rel="stylesheet" href="style.css">
+<script src="lab.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="logo">LAB <span>//</span> Laboratorio de práctica</div>
+  <div class="tagline">Un sitio para romper cosas sin meterte en problemas.</div>
+</header>
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="login.html">Entrar</a>
+  <a href="buscador.html">Buscar</a>
+  <a href="muro.html">Muro</a>
+  <a href="perfil.html">Mi perfil</a>
+  <a href="miembros.html">Miembros</a>
+  <a href="subir.html">Subir foto</a>
+  <a href="archivos.html">Archivos</a>
+  <a href="admin.html">Panel</a>
+  <a href="restringida.html">Área restringida</a>
+  <span style="margin-left:auto" class="muted">Marcas: <span data-flag-count>0 / 14</span></span>
+</nav>
+<main>
+  <div id="flag-banner"></div>
+  <h1>Área restringida</h1>
+  <div class="card">
+    <p>Contenido solo para personal autorizado. Tu sesión actual:</p>
+    <pre id="sesion">Cargando sesión...</pre>
+  </div>
+  <div class="card" id="restringida-contenido" style="display:none">
+    <h3>Bienvenido al área restringida</h3>
+    <p>Aquí está el material exclusivo para personal autorizado: guías avanzadas, retos extra y el tablón de honor.</p>
+    <p>Gracias por ser parte de la comunidad.</p>
+  </div>
+</main>
+<footer>Laboratorio de práctica — VampySec. Todo simulado, solo para aprender.</footer>
+<script>
+  function b64(obj) {
+    return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/=+$/, "");
+  }
+  function leerSesion() {
+    let token = localStorage.getItem("token_sesion");
+    if (!token) {
+      token = b64({ alg: "none", typ: "SESION" }) + "." + b64({ usuario: "invitado", rol: "usuario" }) + ".";
+      localStorage.setItem("token_sesion", token);
+    }
+    return token;
+  }
+  const token = leerSesion();
+  const box = document.getElementById("sesion");
+  box.textContent = token;
+  try {
+    const partes = token.split(".");
+    const datos = JSON.parse(decodeURIComponent(escape(atob(partes[1]))));
+    box.textContent = token + "\n\nSesión: " + datos.usuario + " · Rol: " + datos.rol;
+    if (datos.rol === "admin") {
+      document.getElementById("restringida-contenido").style.display = "block";
+      revelarFlag(F.restringida);
+    }
+  } catch (e) {
+    box.textContent = token + "\n\nSesión no válida.";
+  }
+</script>
+</body>
+</html>
