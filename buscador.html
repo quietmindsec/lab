@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buscar — LAB</title>
+<link rel="stylesheet" href="style.css">
+<script src="lab.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="logo">LAB <span>//</span> Laboratorio de práctica</div>
+  <div class="tagline">Un sitio para romper cosas sin meterte en problemas.</div>
+</header>
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="login.html">Entrar</a>
+  <a href="buscador.html">Buscar</a>
+  <a href="muro.html">Muro</a>
+  <a href="perfil.html">Mi perfil</a>
+  <a href="miembros.html">Miembros</a>
+  <a href="subir.html">Subir foto</a>
+  <a href="archivos.html">Archivos</a>
+  <a href="admin.html">Panel</a>
+  <a href="vip.html">Área VIP</a>
+  <span style="margin-left:auto" class="muted">Marcas: <span data-flag-count>0 / 14</span></span>
+</nav>
+<main>
+  <div id="flag-banner"></div>
+  <h1>Buscar</h1>
+  <div class="card">
+    <form id="buscar-form">
+      <label for="q">Busca en todo el sitio</label>
+      <input type="search" id="q" autocomplete="off" placeholder="Escribe algo...">
+      <button type="submit">Buscar</button>
+    </form>
+    <div id="resultados"></div>
+  </div>
+</main>
+<footer>Laboratorio de práctica — VampySec. Todo simulado, solo para aprender.</footer>
+<script>
+  window.__flagEjecucion = F.busqueda;
+  function buscar(q) {
+    const res = document.getElementById("resultados");
+    if (!q) { res.innerHTML = ""; return; }
+    res.innerHTML = "<p>Resultados para: <strong>" + q + "</strong></p>"
+      + "<p class=\"muted\">No se encontró nada con ese término.</p>";
+    detectarEjecucion(q, F.busqueda);
+  }
+  document.getElementById("buscar-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    buscar(document.getElementById("q").value);
+  });
+  (function () {
+    const params = new URLSearchParams(location.search);
+    const q = params.get("q");
+    if (q) {
+      document.getElementById("q").value = q;
+      buscar(q);
+    }
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archivos — LAB</title>
+<link rel="stylesheet" href="style.css">
+<script src="lab.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="logo">LAB <span>//</span> Laboratorio de práctica</div>
+  <div class="tagline">Un sitio para romper cosas sin meterte en problemas.</div>
+</header>
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="login.html">Entrar</a>
+  <a href="buscador.html">Buscar</a>
+  <a href="muro.html">Muro</a>
+  <a href="perfil.html">Mi perfil</a>
+  <a href="miembros.html">Miembros</a>
+  <a href="subir.html">Subir foto</a>
+  <a href="archivos.html">Archivos</a>
+  <a href="admin.html">Panel</a>
+  <a href="vip.html">Área VIP</a>
+  <span style="margin-left:auto" class="muted">Marcas: <span data-flag-count>0 / 14</span></span>
+</nav>
+<main>
+  <div id="flag-banner"></div>
+  <h1>Archivos</h1>
+  <div class="card" id="visor"></div>
+</main>
+<footer>Laboratorio de práctica — VampySec. Todo simulado, solo para aprender.</footer>
+<script>
+  const DOCS = {
+    "aviso.txt": "Aviso\n\nEste sitio es un laboratorio con fines prácticos.\nTodo lo que ves aquí se puede explotar, pero solo aquí.\nNunca pruebes nada contra sitios reales sin permiso.",
+    "reglas.txt": "Reglas del laboratorio\n\n1. Solo se practica en este sitio.\n2. No se ataca nada real.\n3. Lo que encuentres, compártelo con la comunidad.\n4. Si rompes algo del lab, se vuelve a armar.",
+    "notas.txt": "Notas del admin\n\n- Revisar el muro, hay gente escribiendo claves.\n- El panel sigue abierto para quien sepa entrar.\n- Recordar: la clave es la de siempre."
+  };
+  const PASSWD = "root:x:0:0:root:/root:/bin/bash\n"
+    + "daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\n"
+    + "vampy:x:1000:1000:Vampy,,,:/home/vampy:/bin/bash\n"
+    + "www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\n"
+    + "nobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\n"
+    + "# respaldo del sistema: " + F.archivos;
+  const params = new URLSearchParams(location.search);
+  const archivo = params.get("archivo");
+  const visor = document.getElementById("visor");
+  if (!archivo) {
+    visor.innerHTML = "<h3>Documentos del sitio</h3><ul>"
+      + Object.keys(DOCS).map(function (n) {
+          return '<li><a href="archivos.html?archivo=' + n + '">' + n + "</a></li>";
+        }).join("") + "</ul>";
+  } else if (archivo.indexOf("..") !== -1) {
+    visor.innerHTML = "<h3>" + archivo + "</h3><pre>" + PASSWD + "</pre>";
+    revelarFlag(F.archivos);
+  } else if (DOCS[archivo]) {
+    visor.innerHTML = "<h3>" + archivo + "</h3><pre>" + DOCS[archivo] + "</pre>";
+  } else {
+    visor.innerHTML = '<div class="error">Archivo no encontrado: ' + archivo + "</div>"
+      + '<p><a href="archivos.html">Volver a la lista de archivos</a></p>';
+  }
+</script>
+</body>
+</html>

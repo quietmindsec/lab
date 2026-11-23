@@ -1,0 +1,14 @@
+RESPALDO DEL SITIO — 2026-11-23
+================================
+
+Usuarios:
+- admin (clave: la de siempre)
+- maria
+- carlos
+- invitado
+
+Notas:
+- El respaldo se genera cada domingo.
+- No compartir este archivo.
+
+FLAG{backup_oculto}

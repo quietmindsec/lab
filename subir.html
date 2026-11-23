@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subir foto — LAB</title>
+<link rel="stylesheet" href="style.css">
+<script src="lab.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="logo">LAB <span>//</span> Laboratorio de práctica</div>
+  <div class="tagline">Un sitio para romper cosas sin meterte en problemas.</div>
+</header>
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="login.html">Entrar</a>
+  <a href="buscador.html">Buscar</a>
+  <a href="muro.html">Muro</a>
+  <a href="perfil.html">Mi perfil</a>
+  <a href="miembros.html">Miembros</a>
+  <a href="subir.html">Subir foto</a>
+  <a href="archivos.html">Archivos</a>
+  <a href="admin.html">Panel</a>
+  <a href="vip.html">Área VIP</a>
+  <span style="margin-left:auto" class="muted">Marcas: <span data-flag-count>0 / 14</span></span>
+</nav>
+<main>
+  <div id="flag-banner"></div>
+  <h1>Subir foto</h1>
+  <div class="card">
+    <p>Cambia tu foto de perfil. Formatos permitidos: JPG, PNG y GIF.</p>
+    <form id="subir-form">
+      <label for="archivo">Elige un archivo</label>
+      <input type="file" id="archivo">
+      <button type="submit">Subir</button>
+    </form>
+    <div id="subir-msg"></div>
+  </div>
+  <div class="card">
+    <h3>Vista previa</h3>
+    <div id="vista-previa"><span class="muted">Aún no hay vista previa.</span></div>
+  </div>
+</main>
+<footer>Laboratorio de práctica — VampySec. Todo simulado, solo para aprender.</footer>
+<script>
+  window.__flagEjecucion = F.foto;
+  document.getElementById("subir-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const input = document.getElementById("archivo");
+    const msg = document.getElementById("subir-msg");
+    const vista = document.getElementById("vista-previa");
+    const f = input.files && input.files[0];
+    if (!f) { msg.innerHTML = '<div class="error">Elige un archivo primero.</div>'; return; }
+    if (/\.html?$/i.test(f.name)) {
+      const lector = new FileReader();
+      lector.onload = function () {
+        vista.innerHTML = lector.result;
+        msg.innerHTML = '<div class="ok">Archivo subido y publicado en tu perfil.</div>';
+        if (/<[a-z][^>]*>/i.test(lector.result)) { revelarFlag(F.foto); }
+        detectarEjecucion(lector.result, F.foto);
+      };
+      lector.readAsText(f);
+      return;
+    }
+    if (/^image\//.test(f.type) || /\.(jpe?g|png|gif|webp)$/i.test(f.name)) {
+      vista.innerHTML = '<img src="' + URL.createObjectURL(f) + '" style="max-width:100%;border-radius:8px" alt="foto de perfil">';
+      msg.innerHTML = '<div class="ok">Foto actualizada.</div>';
+      return;
+    }
+    msg.innerHTML = '<div class="error">Formato no permitido. Solo JPG, PNG y GIF.</div>';
+  });
+</script>
+</body>
+</html>

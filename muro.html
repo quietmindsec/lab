@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muro — LAB</title>
+<link rel="stylesheet" href="style.css">
+<script src="lab.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="logo">LAB <span>//</span> Laboratorio de práctica</div>
+  <div class="tagline">Un sitio para romper cosas sin meterte en problemas.</div>
+</header>
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="login.html">Entrar</a>
+  <a href="buscador.html">Buscar</a>
+  <a href="muro.html">Muro</a>
+  <a href="perfil.html">Mi perfil</a>
+  <a href="miembros.html">Miembros</a>
+  <a href="subir.html">Subir foto</a>
+  <a href="archivos.html">Archivos</a>
+  <a href="admin.html">Panel</a>
+  <a href="vip.html">Área VIP</a>
+  <span style="margin-left:auto" class="muted">Marcas: <span data-flag-count>0 / 14</span></span>
+</nav>
+<main>
+  <div id="flag-banner"></div>
+  <h1>Muro</h1>
+  <div class="card">
+    <form id="muro-form">
+      <label for="autor">Tu nombre</label>
+      <input type="text" id="autor" autocomplete="off" placeholder="Tu nombre">
+      <label for="mensaje">Mensaje</label>
+      <textarea id="mensaje" placeholder="Escribe algo en el muro..."></textarea>
+      <button type="submit">Publicar</button>
+    </form>
+  </div>
+  <div class="card" id="lista-muro"></div>
+</main>
+<footer>Laboratorio de práctica — VampySec. Todo simulado, solo para aprender.</footer>
+<script>
+  window.__flagEjecucion = F.muro;
+  const SEMILLA = [
+    { autor: "soporte", texto: "Recuerden: la clave del admin es la de siempre. No la escriban en el muro.", fecha: "2026-11-23" },
+    { autor: "luis", texto: "yo para todo uso admin123, ni me la sé de otra forma", fecha: "2026-11-23" },
+    { autor: "maria", texto: "Alguien sabe dónde está el panel de administración? Me lo pidieron en clase.", fecha: "2026-11-22" }
+  ];
+  function cargar() {
+    try {
+      const g = JSON.parse(localStorage.getItem("lab_muro") || "null");
+      if (Array.isArray(g) && g.length) return g;
+    } catch (e) {}
+    return SEMILLA.slice();
+  }
+  function pintar() {
+    const lista = cargar();
+    const box = document.getElementById("lista-muro");
+    box.innerHTML = lista.map(function (c) {
+      return '<div class="comentario"><div class="autor">' + c.autor +
+        ' <span class="fecha">' + (c.fecha || "") + '</span></div><div>' + c.texto + '</div></div>';
+    }).join("");
+    lista.forEach(function (c) { detectarEjecucion(c.texto, F.muro); });
+  }
+  document.getElementById("muro-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const autor = document.getElementById("autor").value.trim() || "anonimo";
+    const texto = document.getElementById("mensaje").value.trim();
+    if (!texto) return;
+    const lista = cargar();
+    lista.unshift({ autor: autor, texto: texto, fecha: "2026-11-23" });
+    localStorage.setItem("lab_muro", JSON.stringify(lista));
+    document.getElementById("mensaje").value = "";
+    pintar();
+  });
+  pintar();
+</script>
+</body>
+</html>

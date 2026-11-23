@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel — LAB</title>
+<link rel="stylesheet" href="style.css">
+<script src="lab.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="logo">LAB <span>//</span> Laboratorio de práctica</div>
+  <div class="tagline">Un sitio para romper cosas sin meterte en problemas.</div>
+</header>
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="login.html">Entrar</a>
+  <a href="buscador.html">Buscar</a>
+  <a href="muro.html">Muro</a>
+  <a href="perfil.html">Mi perfil</a>
+  <a href="miembros.html">Miembros</a>
+  <a href="subir.html">Subir foto</a>
+  <a href="archivos.html">Archivos</a>
+  <a href="admin.html">Panel</a>
+  <a href="vip.html">Área VIP</a>
+  <span style="margin-left:auto" class="muted">Marcas: <span data-flag-count>0 / 14</span></span>
+</nav>
+<main>
+  <div id="flag-banner"></div>
+  <h1>Panel de administración</h1>
+  <div class="card" id="panel"></div>
+</main>
+<footer>Laboratorio de práctica — VampySec. Todo simulado, solo para aprender.</footer>
+<script>
+  function leerCookie(nombre) {
+    const partes = document.cookie.split(";");
+    for (let i = 0; i < partes.length; i++) {
+      const c = partes[i].trim();
+      if (c.indexOf(nombre + "=") === 0) return c.slice(nombre.length + 1);
+    }
+    return null;
+  }
+  const rol = leerCookie("rol");
+  const panel = document.getElementById("panel");
+  if (rol === "admin") {
+    panel.innerHTML = '<div class="ok">Bienvenido, administrador.</div>'
+      + "<h3>Resumen del sitio</h3>"
+      + "<p>Usuarios registrados: 3</p>"
+      + "<p>Mensajes en el muro: varios</p>"
+      + "<p>Estado del laboratorio: en línea</p>";
+    revelarFlag(F.panel);
+  } else {
+    panel.innerHTML = '<div class="error">Acceso denegado. Esta sección es solo para administradores.</div>'
+      + '<p class="muted">Tu rol actual: ' + (rol || "sin sesión") + "</p>";
+  }
+</script>
+</body>
+</html>

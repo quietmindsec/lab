@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /backup.txt
+# FLAG{robots_txt}
