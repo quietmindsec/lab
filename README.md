@@ -6,7 +6,7 @@ archivos y sesiones. Nada de lo que se haga aquí sale de este sitio.
 
 ## Para qué es
 
-Vampy enseña ciberseguridad con pruebas de concepto (POCs) y siempre le
+Quiet Mind Sec enseña ciberseguridad con pruebas de concepto (POCs) y siempre le
 preguntan lo mismo: **"¿y yo dónde practico?"**. Este lab es la respuesta:
 un sitio normal a primer vistazo donde hay que buscar las fallas y
 conseguir las marcas (`FLAG{...}`) que esconden.
@@ -45,7 +45,7 @@ en el navegador) y tiene un botón para reiniciar.
 1. En el repo: **Settings → Pages**.
 2. En **Build and deployment → Source**: elegir **Deploy from a branch**.
 3. Branch: **main**, carpeta **/ (root)**. Guardar.
-4. El sitio queda en `https://vampysec.github.io/lab/`.
+4. El sitio queda en `https://quietmindsec.github.io/lab/`.
 
 ## Archivos
 
